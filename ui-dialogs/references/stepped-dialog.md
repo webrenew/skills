@@ -19,7 +19,7 @@ export interface DialogStep {
 interface SteppedDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
-  /** The dialog's own header. A step brings its own. */
+  /** The dialog's title and text. A step replaces it, so keep inputs and other state in `children`. */
   header: ReactNode
   children: ReactNode
   /** Shown in place of the header and children. Null for the first view. */
@@ -56,6 +56,7 @@ export function SteppedDialog({ open, onOpenChange, header, children, step, onLe
 
   function change(next: boolean) {
     if (next) return onOpenChange(true)
+    // On purpose: Escape and a press outside do nothing until the action settles.
     if (held) return
     if (step) return onLeaveStep()
     onOpenChange(false)
@@ -80,6 +81,7 @@ export function SteppedDialog({ open, onOpenChange, header, children, step, onLe
 
 ## Notes
 
+- **Show that a held dialog is busy.** Escape and a press outside do nothing while the step's action runs, so its button must show that it is working. Give the request a time limit, or the person can be stuck.
 - **Focus the opener before you show the step.** A click does not focus a button in every browser, so Safari can have nothing to go back to. Call `buttonRef.current?.focus()` first.
 - **`hidden` loses to a display class.** If the wrapper has `grid` or `flex`, check that `hidden` still hides it. In Tailwind, add `[&[hidden]]:hidden` if it does not.
 - **Clear the step when the dialog opens again.** A save that finishes late can close the dialog with a step still set.

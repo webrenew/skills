@@ -4,6 +4,8 @@ Run these from the root of the app. They need [ripgrep](https://github.com/Burnt
 
 Each result is a candidate. Read the code around it before you change it.
 
+The numbers match the rules in `ui-rules`. Rules 4 (plain copy) and 5 (critique it, then delete more) have no search: open the screens and read them.
+
 ## 1. Colored left borders
 
 ```bash
@@ -30,7 +32,7 @@ rg -l -g '*.{tsx,jsx}' '<(Dialog|AlertDialog|Sheet|Drawer)\b'
 
 No search shows nesting across files. For each file, check whether its trigger or its parent is itself inside a dialog or sheet. Check phone layouts too: a sidebar that becomes a sheet on a phone makes each of its dialogs a nested one.
 
-## Deletes with no question
+## 3b. Deletes with no question
 
 ```bash
 rg -n -i -g '*.{tsx,jsx}' 'on(Click|Select)=\{[^}]*(delete|remove|revoke|archive|destroy)'
@@ -51,7 +53,7 @@ Look for badges inside a `.map(`. If most rows show the same one, it is not an e
 ## 7. Layout shift
 
 ```bash
-rg -n -g '*.{tsx,jsx}' '\?\s*["'"'"'](Saving|Loading|Deleting|Sending|Creating|Updating|Publishing)'
+rg -n -g '*.{tsx,jsx}' '\?\s*.(Saving|Loading|Deleting|Sending|Creating|Updating|Publishing)'
 rg -n -g '*.{tsx,jsx}' 'hover:(border-(2|4)|font-(medium|semibold|bold)|p[xytblr]?-|text-(sm|base|lg))'
 rg -n -g '*.{tsx,jsx}' 'hidden[^"]*group-hover:(block|flex|inline)'
 rg -n -g '*.{tsx,jsx}' '<img\b'

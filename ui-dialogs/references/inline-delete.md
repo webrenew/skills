@@ -64,19 +64,71 @@ Put `listRef` around the rows, `data-row-key` on the control in each row that ta
 Render it directly under its row, inside the list:
 
 ```tsx
-<div role="alertdialog" aria-labelledby={titleId} aria-describedby={textId} className="rounded-lg bg-muted p-3 text-sm">
-  <p id={titleId} className="font-medium break-words">Delete {name}?</p>
-  <p id={textId}>Projects that use it stop working until you add it again.</p>
-  {error ? <p role="alert" className="text-destructive">{error}</p> : null}
-  <div className="flex justify-end gap-2">
-    <Button ref={cancelRef} variant="secondary" disabled={pending} onClick={onCancel}>Cancel</Button>
-    <Button variant="destructive" disabled={pending} onClick={onConfirm}>Delete</Button>
-  </div>
-</div>
+interface InlineConfirmProps {
+  title: string
+  text: string
+  action: string
+  pending: boolean
+  error: string | null
+  onConfirm: () => void
+  onCancel: () => void
+}
+
+export function InlineConfirm({ title, text, action, pending, error, onConfirm, onCancel }: InlineConfirmProps) {
+  const id = useId()
+  const rootRef = useRef<HTMLDivElement>(null)
+  const cancelRef = useRef<HTMLButtonElement>(null)
+
+  // Give focus back to the control that asked, if it is still there.
+  useLayoutEffect(() => {
+    const opener = document.activeElement
+    const root = rootRef.current
+    return () => {
+      if (root?.contains(document.activeElement) && opener instanceof HTMLElement && opener.isConnected) opener.focus()
+    }
+  }, [])
+
+  // Cancel takes focus when the question opens, and again after a failure:
+  // disabled buttons drop it. Leave it alone if the person moved elsewhere.
+  useEffect(() => {
+    if (pending) return
+    const root = rootRef.current
+    const active = document.activeElement
+    if (error && root && active && !active.contains(root) && !root.contains(active)) return
+    cancelRef.current?.focus()
+  }, [pending, error])
+
+  return (
+    <div ref={rootRef} role="alertdialog" aria-labelledby={`${id}-title`} aria-describedby={`${id}-text`} className="rounded-lg bg-muted p-3 text-sm">
+      <p id={`${id}-title`} className="font-medium break-words">{title}</p>
+      <p id={`${id}-text`}>{text}</p>
+      {error ? <p role="alert" className="text-destructive">{error}</p> : null}
+      <div className="flex justify-end gap-2">
+        <Button ref={cancelRef} type="button" variant="secondary" disabled={pending} onClick={onCancel}>Cancel</Button>
+        <Button type="button" variant="destructive" disabled={pending} onClick={onConfirm}>{action}</Button>
+      </div>
+    </div>
+  )
+}
 ```
 
-- Focus Cancel when it mounts. Give focus back to the opener when it unmounts, if the opener is still there.
-- Disabled buttons drop focus. After a failure, focus Cancel again.
+Use it with the hook:
+
+```tsx
+{target?.key === item.id ? (
+  <InlineConfirm
+    title={`Delete ${item.name}?`}
+    text="Projects that use it stop working until you add it again."
+    action="Delete"
+    pending={target.pending}
+    error={target.error}
+    onConfirm={() => void confirm()}
+    onCancel={cancel}
+  />
+) : null}
+```
+
+- If a menu item asked, it is gone by the time the question closes. Pass the menu's button in and give focus back to that.
 - The question opens because the person asked for it, so the rows below it may move. That is not the layout shift that rule 7 of `ui-rules` forbids.
 
 ## Escape closes only the question
