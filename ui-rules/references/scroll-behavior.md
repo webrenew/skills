@@ -1,17 +1,4 @@
----
-name: overscroll-behavior
-description: >
-  Kill the macOS/desktop rubber-band overscroll bounce without breaking mobile pull-to-refresh,
-  by setting `overscroll-behavior: none` on the root scroller gated behind `@media (pointer: fine)`
-  (the pattern Vercel ships). Also covers `overscroll-behavior: contain` for modals, drawers,
-  sidebars, and other nested scroll areas to stop scroll chaining. Triggers whenever building or
-  reviewing a root layout, global CSS (globals.css, app/layout.tsx, _document, index.css), app
-  shells, dashboards, full-height/fixed-viewport UIs, chat or editor layouts, scrollable panels,
-  modals, sheets, or when the user mentions overscroll, rubber-band, bounce, elastic scroll,
-  scroll chaining, pull-to-refresh, or "the page bounces on my trackpad".
----
-
-# Overscroll Behavior — No Bounce on Desktop, Pull-to-Refresh on Mobile
+# Scroll behavior: no bounce on desktop, pull-to-refresh on mobile
 
 **RULE: Disable root overscroll only for fine pointers. Never disable it for touch.**
 

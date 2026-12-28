@@ -1,0 +1,102 @@
+# Delete with an inline confirmation
+
+For rows that already sit inside a dialog, sheet or side panel.
+
+## The hook
+
+```tsx
+"use client"
+
+import { useCallback, useEffect, useRef, useState } from "react"
+
+type Target = { key: string; pending: boolean; error: string | null }
+
+/** `remove` throws on failure. `keys` are the rows on screen, in order. */
+export function useInlineDelete(keys: readonly string[], remove: (key: string) => Promise<void>) {
+  const [target, setTarget] = useState<Target | null>(null)
+  const [landing, setLanding] = useState<{ next?: string } | null>(null)
+  const listRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!landing) return
+    const list = listRef.current
+    // Focus is on a wrapper of the list only if it went with the row.
+    if (!list || !document.activeElement?.contains(list)) return
+    const rows = [...list.querySelectorAll<HTMLElement>("[data-row-key]")]
+    const next = rows.find((row) => row.dataset.rowKey === landing.next)
+    ;(next ?? list.querySelector<HTMLElement>("[data-row-fallback]"))?.focus()
+  }, [landing])
+
+  // The row was filtered away before the person answered.
+  if (target && !target.pending && !target.error && !keys.includes(target.key)) setTarget(null)
+
+  const ask = (key: string) =>
+    setTarget((current) => (current?.pending ? current : { key, pending: false, error: null }))
+
+  // A delete on its way cannot be called off.
+  const cancel = useCallback(() => setTarget((current) => (current?.pending ? current : null)), [])
+
+  const confirm = async () => {
+    if (!target || target.pending) return
+    const { key } = target
+    const index = keys.indexOf(key)
+    const next = keys[index + 1] ?? keys[index - 1]
+    setTarget({ key, pending: true, error: null })
+    try {
+      await remove(key)
+      setTarget(null)
+      setLanding({ next })
+    } catch (error) {
+      setTarget({ key, pending: false, error: error instanceof Error ? error.message : "Could not delete it. Try again." })
+    }
+  }
+
+  return { target, listRef, ask, cancel, confirm }
+}
+```
+
+Put `listRef` around the rows, `data-row-key` on the control in each row that takes focus, and `data-row-fallback` on a control that is there when the list is empty, such as "Add".
+
+`error.message` reaches the screen. `remove` must throw words a person can read, not a database error.
+
+## The question
+
+Render it directly under its row, inside the list:
+
+```tsx
+<div role="alertdialog" aria-labelledby={titleId} aria-describedby={textId} className="rounded-lg bg-muted p-3 text-sm">
+  <p id={titleId} className="font-medium break-words">Delete {name}?</p>
+  <p id={textId}>Projects that use it stop working until you add it again.</p>
+  {error ? <p role="alert" className="text-destructive">{error}</p> : null}
+  <div className="flex justify-end gap-2">
+    <Button ref={cancelRef} variant="secondary" disabled={pending} onClick={onCancel}>Cancel</Button>
+    <Button variant="destructive" disabled={pending} onClick={onConfirm}>Delete</Button>
+  </div>
+</div>
+```
+
+- Focus Cancel when it mounts. Give focus back to the opener when it unmounts, if the opener is still there.
+- Disabled buttons drop focus. After a failure, focus Cancel again.
+- The question opens because the person asked for it, so the rows below it may move. That is not the layout shift that rule 7 of `ui-rules` forbids.
+
+## Escape closes only the question
+
+The dialog around the question also listens for Escape. Handle the key before the dialog does. Which way works depends on the library:
+
+- **Radix:** in `onEscapeKeyDown` on the outer content, call `event.preventDefault()` while a question is open, and cancel the question.
+- **Base UI:** in the outer `onOpenChange`, ignore a close caused by Escape while a question is open, and cancel the question.
+- **Your own popover:** listen in the capture phase and call `stopPropagation()`.
+
+Test it by hand: open the panel, open the question, press Escape once. The question is gone and the panel is still open.
+
+## A deleted item that comes back
+
+A search or "load more" request sent before the delete can return after it, with the item in it. Keep the deleted IDs and filter on render:
+
+```tsx
+const [deletedIds, setDeletedIds] = useState<ReadonlySet<string>>(() => new Set())
+const visible = results.filter((item) => !deletedIds.has(item.id))
+
+// after the server confirms
+setDeletedIds((current) => new Set(current).add(id))
+```
