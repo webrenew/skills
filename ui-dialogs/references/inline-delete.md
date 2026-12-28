@@ -9,23 +9,31 @@ For rows that already sit inside a dialog, sheet or side panel.
 
 import { useCallback, useEffect, useRef, useState } from "react"
 
-type Target = { key: string; pending: boolean; error: string | null }
+interface Target {
+  key: string
+  pending: boolean
+  error: string | null
+}
 
 /** `remove` throws on failure. `keys` are the rows on screen, in order. */
 export function useInlineDelete(keys: readonly string[], remove: (key: string) => Promise<void>) {
   const [target, setTarget] = useState<Target | null>(null)
-  const [landing, setLanding] = useState<{ next?: string } | null>(null)
+  const landingRef = useRef<{ key: string; next?: string } | null>(null)
   const listRef = useRef<HTMLDivElement>(null)
 
+  // No dependency list on purpose: the row can leave in this render or, when
+  // the list reloads, in a later one. Focus moves once, after it has left.
   useEffect(() => {
-    if (!landing) return
+    const landing = landingRef.current
+    if (!landing || keys.includes(landing.key)) return
+    landingRef.current = null
     const list = listRef.current
     // Focus is on a wrapper of the list only if it went with the row.
     if (!list || !document.activeElement?.contains(list)) return
     const rows = [...list.querySelectorAll<HTMLElement>("[data-row-key]")]
     const next = rows.find((row) => row.dataset.rowKey === landing.next)
     ;(next ?? list.querySelector<HTMLElement>("[data-row-fallback]"))?.focus()
-  }, [landing])
+  })
 
   // The row was filtered away before the person answered.
   if (target && !target.pending && !target.error && !keys.includes(target.key)) setTarget(null)
@@ -44,8 +52,8 @@ export function useInlineDelete(keys: readonly string[], remove: (key: string) =
     setTarget({ key, pending: true, error: null })
     try {
       await remove(key)
+      landingRef.current = { key, next }
       setTarget(null)
-      setLanding({ next })
     } catch (error) {
       setTarget({ key, pending: false, error: error instanceof Error ? error.message : "Could not delete it. Try again." })
     }
