@@ -66,9 +66,11 @@ const calEvent = z.object({
 
 function verify(rawBody: string, signature: string | null, secret: string | undefined) {
   if (!secret || !signature) return false
-  const expected = createHmac("sha256", secret).update(rawBody).digest("hex")
-  if (expected.length !== signature.length) return false
-  return timingSafeEqual(Buffer.from(expected), Buffer.from(signature))
+  const expected = Buffer.from(createHmac("sha256", secret).update(rawBody).digest("hex"))
+  const received = Buffer.from(signature)
+  // Compare byte lengths, not string lengths: timingSafeEqual throws when they differ.
+  if (expected.length !== received.length) return false
+  return timingSafeEqual(expected, received)
 }
 
 export async function POST(request: Request) {
@@ -109,7 +111,8 @@ export async function POST(request: Request) {
   }
 
   // A new booking, or a reschedule that no lead holds: match the lead by id or email. With
-  // neither, change nothing. 202 tells Cal it arrived, so it does not retry.
+  // neither, change nothing. 202 tells Cal it arrived, so it does not retry. A match by
+  // email alone is a weak match: markLeadBooked tells the owner (see below).
   if (!booking.leadId && !booking.email) return new Response("unmatched booking", { status: 202 })
   await markLeadBooked(booking)
   return new Response("ok")
@@ -120,9 +123,15 @@ What each helper does to the shared lead (see `launch-lead-capture`, section 5):
 
 | Helper | Lead change |
 |---|---|
-| `markLeadBooked` | Find the lead by `leadId`, else by email (most recent open lead). It never matches on a missing or empty email: with no `leadId` and no email it changes nothing (the route answers 202 before it gets here). Do nothing if this `bookingUid` is already stored. Store `bookingUid`, then `setStatus(id, "booked", { from: ["new", "contacted", "cancelled"] })`. That stops the follow-ups in `launch-speed-to-lead`. |
+| `markLeadBooked` | Find the lead by `leadId`, else by email (lowercase both sides; most recent open lead). It never matches on a missing or empty email: with no `leadId` and no email it changes nothing (the route answers 202 before it gets here). Do nothing if this `bookingUid` is already stored. Store `bookingUid`, then `setStatus(id, "booked", { from: ["new", "contacted", "cancelled"] })`. That stops the follow-ups in `launch-speed-to-lead`. When the match was by email, also alert the owner once, keyed on `bookingUid:email-match` ("A booking came in under dana@example.com. It was matched to Dana's enquiry by email address. Check that it is her."). |
 | `markBookingRescheduled` | Find the lead whose `bookingUid` equals `previousBookingUid`. Store the new `bookingUid` and time. Status stays `booked`. Returns false when no lead holds `previousBookingUid`; the route then calls `markLeadBooked` with the new booking (by `leadId`, else attendee email). |
 | `markBookingCancelled` | Only when the event's `uid` equals the lead's current `bookingUid`: `setStatus(id, "cancelled", { from: ["booked"] })`. Alert the owner once ("Dana cancelled Thursday's visit"), keyed on `bookingUid:cancelled`, because Cal retries. Follow-ups stay stopped; the owner decides whether to call. |
+
+**A match by email is a weak match.** Only the lead's own prefilled link carries their
+`leadId`, but a booking form accepts any email address. Without the alert, a stranger could
+book under a lead's address and stop that lead's follow-ups, and nobody would know. With it,
+the owner checks the booking. If it is not the customer, the owner cancels it in Cal.com and
+contacts the lead.
 
 ## 3. Payments with Stripe
 
