@@ -89,7 +89,8 @@ pages, tables, forms, dialogs and scrolling.
 | [ui-sweep](./ui-sweep) | Apply the UI rules to a whole app: searches that find each problem, what to fix, ask about or leave, and an honest report |
 
 Start with `ui-rules`: the other two build on it. Its rule 9 holds the scrolling guidance that
-was the `overscroll-behavior` skill, and `ui-sweep` searches for it.
+was the `overscroll-behavior` skill, and `ui-sweep` searches for it. If you installed
+`overscroll-behavior`, install `ui-rules` in its place.
 
 Install the UI skills:
 
