@@ -15,7 +15,7 @@ rg -n -g '*.{tsx,jsx}' 'absolute[^"]*(left-0|inset-y-0)[^"]*\bw-(0\.5|1|\[[1-4]p
 
 Leave: neutral pane dividers, indent guides, text cursors, and quotes in email clients.
 
-For a sidebar or menu item, compare its active and hover classes before you remove the stripe. If both use the same background, give the active item its own.
+For a sidebar or menu item, compare its active and hover classes before you remove the stripe. If both use the same background, give the active item its own. Set `aria-current="page"` on it if it is missing.
 
 ## 2. Extra text
 
