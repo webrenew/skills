@@ -79,7 +79,7 @@ names its companion skills, such as `launch-landing-page` and `launch-lead-captu
 
 ## For agencies & developers
 
-Nine skills for the developer or agency that builds and maintains the site. They work in the
+Ten skills for the developer or agency that builds and maintains the site. They work in the
 code and at cut-over: Next.js, UI, security headers, dependencies and the live go-live check.
 
 | Skill | Description |
@@ -90,6 +90,7 @@ code and at cut-over: Next.js, UI, security headers, dependencies and the live g
 | [ui-rules](./ui-rules) | Nine rules for calm, clear product UI: less text, fewer badges, no layout shift, full-row links, and scrolling that stays put (no desktop bounce, pull-to-refresh kept) |
 | [ui-dialogs](./ui-dialogs) | Dialogs that never stack, and delete confirmations that name what goes, survive a failure and respect "Don't ask again" |
 | [ui-sweep](./ui-sweep) | Apply the UI rules to a whole app: searches that find each problem, what to fix, ask about or leave, and an honest report |
+| [overscroll-behavior](./overscroll-behavior) | Stop the desktop rubber-band bounce and keep mobile pull-to-refresh — `overscroll-behavior: none` gated behind `(pointer: fine)`, `contain` for nested scrollers |
 | [security-hardening](./security-hardening) | Security hardening and OWASP compliance — CSP, Auth.js, Server Action security, input validation, production checklist |
 | [dependabot-batch](./dependabot-batch) | Collapse many open Dependabot PRs into one branch and one PR — manifest edits, single lockfile regeneration, gates, held-back bumps |
 | [launch-site-checklist](./launch-site-checklist) | A go-live check that catches the silent launch bugs: redirects, `noindex`, forms that deliver, analytics, ownership |
@@ -97,10 +98,10 @@ code and at cut-over: Next.js, UI, security headers, dependencies and the live g
 Install the agency and developer skills:
 
 ```bash
-npx skills add https://github.com/webrenew/skills --skill seo-technical website-speed-optimization accessibility-audit ui-rules ui-dialogs ui-sweep security-hardening dependabot-batch launch-site-checklist
+npx skills add https://github.com/webrenew/skills --skill seo-technical website-speed-optimization accessibility-audit ui-rules ui-dialogs ui-sweep overscroll-behavior security-hardening dependabot-batch launch-site-checklist
 ```
 
-`ui-rules` replaces the old `overscroll-behavior` skill and includes all of its guidance.
+`ui-rules` includes the scrolling guidance too. Install `overscroll-behavior` alone when that is all you need.
 
 ## Skill Structure
 
