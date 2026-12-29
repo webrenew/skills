@@ -77,20 +77,37 @@ The three skills share one event map, so GA4, Google Ads and Meta count the same
 names its companion skills, such as `launch-landing-page` and `launch-lead-capture`, under
 "Related skills"; they are optional, and you can install each one on its own.
 
+## UI skills
+
+Three skills for calm, clear product UI. They work on any screen an agent writes or changes:
+pages, tables, forms, dialogs and scrolling.
+
+| Skill | What it does |
+|-------|--------------|
+| [ui-rules](./ui-rules) | Nine rules for calm, clear product UI: less text, fewer badges, no layout shift, full-row links, and scrolling that stays put (no desktop bounce, pull-to-refresh kept) |
+| [ui-dialogs](./ui-dialogs) | Dialogs that never stack, and delete confirmations that name what goes, survive a failure and respect "Don't ask again" |
+| [ui-sweep](./ui-sweep) | Apply the UI rules to a whole app: searches that find each problem, what to fix, ask about or leave, and an honest report |
+
+Start with `ui-rules`: the other two build on it. Its rule 9 holds the scrolling guidance that
+was the `overscroll-behavior` skill, and `ui-sweep` searches for it. If you installed
+`overscroll-behavior`, install `ui-rules` in its place.
+
+Install the UI skills:
+
+```bash
+npx skills add https://github.com/webrenew/skills --skill ui-rules ui-dialogs ui-sweep
+```
+
 ## For agencies & developers
 
-Ten skills for the developer or agency that builds and maintains the site. They work in the
-code and at cut-over: Next.js, UI, security headers, dependencies and the live go-live check.
+Six skills for the developer or agency that builds and maintains the site. They work in the
+code and at cut-over: Next.js, security headers, dependencies and the live go-live check.
 
 | Skill | Description |
 |-------|-------------|
 | [seo-technical](./seo-technical) | Technical SEO implementation and audit — Metadata API, JSON-LD structured data, Open Graph, sitemaps, Core Web Vitals |
 | [website-speed-optimization](./website-speed-optimization) | Next.js performance audit and optimization — Core Web Vitals, bundle analysis, caching, and rendering strategies |
 | [accessibility-audit](./accessibility-audit) | WCAG 2.2 AA compliance audit and implementation — ARIA patterns, keyboard navigation, screen readers, testing |
-| [ui-rules](./ui-rules) | Nine rules for calm, clear product UI: less text, fewer badges, no layout shift, full-row links, and scrolling that stays put (no desktop bounce, pull-to-refresh kept) |
-| [ui-dialogs](./ui-dialogs) | Dialogs that never stack, and delete confirmations that name what goes, survive a failure and respect "Don't ask again" |
-| [ui-sweep](./ui-sweep) | Apply the UI rules to a whole app: searches that find each problem, what to fix, ask about or leave, and an honest report |
-| [overscroll-behavior](./overscroll-behavior) | Stop the desktop rubber-band bounce and keep mobile pull-to-refresh — `overscroll-behavior: none` gated behind `(pointer: fine)`, `contain` for nested scrollers |
 | [security-hardening](./security-hardening) | Security hardening and OWASP compliance — CSP, Auth.js, Server Action security, input validation, production checklist |
 | [dependabot-batch](./dependabot-batch) | Collapse many open Dependabot PRs into one branch and one PR — manifest edits, single lockfile regeneration, gates, held-back bumps |
 | [launch-site-checklist](./launch-site-checklist) | A go-live check that catches the silent launch bugs: redirects, `noindex`, forms that deliver, analytics, ownership |
@@ -98,10 +115,8 @@ code and at cut-over: Next.js, UI, security headers, dependencies and the live g
 Install the agency and developer skills:
 
 ```bash
-npx skills add https://github.com/webrenew/skills --skill seo-technical website-speed-optimization accessibility-audit ui-rules ui-dialogs ui-sweep overscroll-behavior security-hardening dependabot-batch launch-site-checklist
+npx skills add https://github.com/webrenew/skills --skill seo-technical website-speed-optimization accessibility-audit security-hardening dependabot-batch launch-site-checklist
 ```
-
-`ui-rules` includes the scrolling guidance too. Install `overscroll-behavior` alone when that is all you need.
 
 ## Skill Structure
 
