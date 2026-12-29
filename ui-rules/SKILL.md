@@ -16,6 +16,8 @@ These apply to every screen you add or touch. If the repo's own design docs disa
 
 Never mark a card, callout, alert, quote or row with a colored stripe on its left edge. Show the state with an icon, the wording, or a quiet full background or border.
 
+The same goes for the current page in a sidebar or menu: give the whole item a background, and set `aria-current="page"`. Check that this background looks different from hover, in light and dark. When a stripe was the only difference, removing it hides where the user is.
+
 Fine: a neutral hairline that divides two panes, an indent guide in a tree, a text cursor.
 
 Find them: `border-l-2`, `border-l-4`, `border-l-[`, `border-s-`, `borderLeft`, `border-left`, `inset 2px 0`, and thin absolute `left-0 w-1` bars.
