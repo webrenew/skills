@@ -131,7 +131,8 @@ What each helper does to the shared lead (see `launch-lead-capture`, section 5):
 `leadId`, but a booking form accepts any email address. Without the alert, a stranger could
 book under a lead's address and stop that lead's follow-ups, and nobody would know. With it,
 the owner checks the booking. If it is not the customer, the owner cancels it in Cal.com and
-contacts the lead.
+contacts the lead personally: the lead is then `cancelled`, and the automatic follow-ups do
+not start again.
 
 ## 3. Payments with Stripe
 
