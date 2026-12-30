@@ -109,7 +109,7 @@ Some skills also contain:
 
 - **`references/`**: patterns, examples and checklists the agent opens when it needs them
 - **`scripts/`**: tools that support the skill
-- **`AGENTS.md`**: a longer guide, in older skills
+- **`AGENTS.md`**: a longer guide, where a skill has one
 
 ## Add or move a skill
 
