@@ -46,7 +46,7 @@ Work through the checker output. The rules that matter most, in order of how oft
 
 **One word, one meaning.** Each word carries a single approved sense across the whole document. If "monitor" is a noun somewhere, it is never a verb elsewhere. Pick one term per concept and never vary it for style. "Sync", "synchronize", and "update" are three words, so they must be three different things.
 
-**No em dashes or en dashes.** Never write an em dash (U+2014) or an en dash (U+2013). This applies in every mode and in every place: body copy, headlines, lists, ranges, and your own audit and notes. Use a period, a comma, a colon, or parentheses. Write a range with "to": "10 to 20 minutes". Do not put a spaced hyphen or a double hyphen in their place. A hyphen inside a compound word ("two-way sync") stays.
+**No em dashes or en dashes.** Never write an em dash (U+2014) or an en dash (U+2013). This applies in every mode and in every place: body copy, headlines, lists, ranges, inline code, code blocks, and your own audit and notes. Use a period first. Use a colon for a label or a definition, and a comma or parentheses for a short aside. Write a range with "to": "10 to 20 minutes". Do not put a spaced hyphen or a double hyphen in their place. A hyphen inside a compound word ("two-way sync") stays.
 
 **One idea per sentence.** Split on every "and" that joins two thoughts. Split on every semicolon.
 

@@ -90,7 +90,7 @@ MULTIWORD_SWAPS = {
     "under the hood": "rewrite (idiom)", "low-hanging fruit": "rewrite (idiom)",
     "moving the needle": "rewrite (idiom)", "best of breed": "rewrite",
     "focus on what matters": "rewrite (bolt-on benefit)",
-    "peace of mind": "OK if earned - make sure the mechanism is named",
+    "peace of mind": "OK if earned. Make sure the mechanism is named",
 }
 
 MARKETING_FILLER = {
@@ -157,7 +157,7 @@ ABBREV = re.compile(r'\b(e\.g|i\.e|etc|vs|Inc|Ltd|Dr|Mr|Mrs|Ms|St|approx|Fig|No)
 TOKEN = re.compile(r"[A-Za-z][A-Za-z'\-]*")
 # Written as escapes so that this file has no em dash or en dash in it.
 DASHES = {"\u2014": "Em dash", "\u2013": "En dash"}
-DASH_STAND_IN = re.compile(r"\w\s+-{1,2}\s+\w")
+DASH_STAND_IN = re.compile(r"\w\s+-{1,2}\s+\w|\w--\w")
 
 
 # --------------------------------------------------------------------------
@@ -353,13 +353,18 @@ def check_words(sentences, findings):
                     f"'{lw}' says nothing. Replace with a number or a named outcome.")
 
 
-def check_punctuation(sentences, findings):
-    for s in sentences:
+def check_dashes(text, findings):
+    """Report each em dash and en dash on the raw lines, code included."""
+    for idx, raw in enumerate(text.split("\n"), start=1):
         for dash, name in DASHES.items():
-            if dash in s["text"]:
-                add(findings, "8 punctuation", s["line"], s["text"],
+            if dash in raw:
+                add(findings, "8 punctuation", idx, raw.strip(),
                     f"{name}. Use a period, a comma, a colon, or parentheses. "
                     "For a range, write 'to'.")
+
+
+def check_punctuation(sentences, findings):
+    for s in sentences:
         if DASH_STAND_IN.search(s["text"]):
             add(findings, "8 punctuation", s["line"], s["text"],
                 "Hyphen used as a dash. Use a period, a comma, a colon, or "
@@ -417,6 +422,7 @@ def run(text, mode):
     check_verbs(sentences, findings)
     check_noun_clusters(sentences, findings)
     check_words(sentences, findings)
+    check_dashes(text, findings)
     check_punctuation(sentences, findings)
     check_benefit_signal(sentences, mode, findings)
 
