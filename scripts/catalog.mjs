@@ -30,13 +30,19 @@ function skillFolders() {
 /** The `name:` value in a SKILL.md frontmatter, or undefined. */
 function frontmatterName(folder) {
   const text = readFileSync(join(root, folder, "SKILL.md"), "utf8")
-  const frontmatter = /^---\n([\s\S]*?)\n---/.exec(text)?.[1] ?? ""
+  const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)?.[1] ?? ""
   return /^name:\s*(.+)$/m.exec(frontmatter)?.[1].trim()
 }
 
 function checkText(problems, where, value) {
   if (typeof value !== "string" || value.trim() === "") problems.push(`${where}: missing text`)
   else if (FORBIDDEN_DASH.test(value)) problems.push(`${where}: has an em dash or an en dash`)
+  else if (value.includes("|")) problems.push(`${where}: has a "|", which breaks the README table`)
+}
+
+/** The value when it is a list, and an empty list when it is missing or another shape. */
+function listOf(value) {
+  return Array.isArray(value) ? value : []
 }
 
 function checkArea(problems, area, seenAreas) {
@@ -47,14 +53,19 @@ function checkArea(problems, area, seenAreas) {
   checkText(problems, `${where} name`, area.name)
   checkText(problems, `${where} summary`, area.summary)
   if (area.startNote !== undefined) checkText(problems, `${where} startNote`, area.startNote)
+  if (area.installWith !== undefined && !Array.isArray(area.installWith)) problems.push(`${where}: installWith must be a list`)
   if (!Array.isArray(area.skills) || area.skills.length === 0) {
     problems.push(`${where}: needs at least one skill`)
     return
   }
-  if (area.skills[0].name !== area.start) problems.push(`${where}: "start" must be its first skill`)
+  if (area.skills[0]?.name !== area.start) problems.push(`${where}: "start" must be its first skill`)
 }
 
 function checkSkill(problems, skill, area, seenSkills, folders) {
+  if (typeof skill?.name !== "string") {
+    problems.push(`area "${area.id}": each skill needs a "name"`)
+    return
+  }
   const where = `skill "${skill.name}"`
   if (seenSkills.has(skill.name)) problems.push(`${where}: listed in "${seenSkills.get(skill.name)}" and "${area.id}"`)
   seenSkills.set(skill.name, area.id)
@@ -70,16 +81,17 @@ function checkSkill(problems, skill, area, seenSkills, folders) {
 /** Every reason the catalog does not match the folders, as plain sentences. */
 function findProblems(catalog) {
   const problems = []
+  if (!Array.isArray(catalog?.areas)) return ['catalog.json: "areas" must be a list']
   const folders = new Set(skillFolders())
   const seenAreas = new Set()
   const seenSkills = new Map()
 
   for (const area of catalog.areas) {
     checkArea(problems, area, seenAreas)
-    for (const skill of area.skills ?? []) checkSkill(problems, skill, area, seenSkills, folders)
+    for (const skill of listOf(area.skills)) checkSkill(problems, skill, area, seenSkills, folders)
   }
   for (const area of catalog.areas) {
-    for (const extra of area.installWith ?? []) {
+    for (const extra of listOf(area.installWith)) {
       if (!seenSkills.has(extra)) problems.push(`area "${area.id}": installWith names "${extra}", which is not in the catalog`)
       if (seenSkills.get(extra) === area.id) problems.push(`area "${area.id}": installWith repeats its own skill "${extra}"`)
     }
@@ -140,6 +152,7 @@ if (problems.length > 0) {
   console.error(`catalog.json has ${problems.length} problem(s):\n${problems.map((problem) => `  - ${problem}`).join("\n")}`)
   process.exit(1)
 }
+// Past this line the catalog has the shape the README builder expects.
 
 const readmePath = join(root, "README.md")
 const current = readFileSync(readmePath, "utf8")
