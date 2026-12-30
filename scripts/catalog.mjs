@@ -87,11 +87,14 @@ function findProblems(catalog) {
   const seenAreas = new Set()
   const seenSkills = new Map()
 
-  for (const area of catalog.areas) {
+  const areas = catalog.areas.filter((area) => typeof area === "object" && area !== null && !Array.isArray(area))
+  if (areas.length < catalog.areas.length) problems.push('catalog.json: each entry in "areas" must be an object')
+
+  for (const area of areas) {
     checkArea(problems, area, seenAreas)
     for (const skill of listOf(area.skills)) checkSkill(problems, skill, area, seenSkills, folders)
   }
-  for (const area of catalog.areas) {
+  for (const area of areas) {
     for (const extra of listOf(area.installWith)) {
       if (!seenSkills.has(extra)) problems.push(`area "${area.id}": installWith names "${extra}", which is not in the catalog`)
       if (seenSkills.get(extra) === area.id) problems.push(`area "${area.id}": installWith repeats its own skill "${extra}"`)
