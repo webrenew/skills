@@ -38,6 +38,7 @@ function checkText(problems, where, value) {
   if (typeof value !== "string" || value.trim() === "") problems.push(`${where}: missing text`)
   else if (FORBIDDEN_DASH.test(value)) problems.push(`${where}: has an em dash or an en dash`)
   else if (value.includes("|")) problems.push(`${where}: has a "|", which breaks the README table`)
+  else if (/[\r\n]/.test(value)) problems.push(`${where}: has a line break, which breaks the README table`)
 }
 
 /** The value when it is a list, and an empty list when it is missing or another shape. */
