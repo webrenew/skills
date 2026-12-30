@@ -86,7 +86,7 @@ Product equivalents are error messages, destructive-action confirmations, and bi
 - No em dashes (U+2014) and no en dashes (U+2013), anywhere. Use a period first. Use a colon for a label or a definition, and a comma or parentheses for a short aside. Write a range with "to": "10 to 20 minutes". Do not put a spaced hyphen or a double hyphen in their place.
 - Hyphenate compound modifiers where the spec allows: "two-way sync", "read-only key".
 - Avoid the slash. "and/or" is banned; pick one, or write both.
-- Avoid the colon inside a sentence when a period would do.
+- Avoid the colon inside a sentence when a period would do. A colon after a label, before a definition, or before a list is correct.
 - Serial comma always.
 
 ## 9. Writing practices
