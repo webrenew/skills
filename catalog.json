@@ -1,0 +1,187 @@
+{
+  "areas": [
+    {
+      "id": "found",
+      "name": "Get found & measure",
+      "summary": "Show up in search and ads, and see which visits become leads.",
+      "start": "launch-local-seo",
+      "startNote": "It holds the one business identity that the other skills reuse. Before you run ads, set up `google-analytics`: the three tracking skills share one event map, so GA4, Google Ads and Meta count the same leads.",
+      "skills": [
+        {
+          "name": "launch-local-seo",
+          "summary": "Found in local search and the map pack: one business identity, LocalBusiness schema, service pages, Google Business Profile, reviews",
+          "audience": "business"
+        },
+        {
+          "name": "seo-technical",
+          "summary": "Pages that search engines can crawl, index and show well: metadata, structured data, share images, sitemaps, robots rules and canonical URLs",
+          "audience": "developer"
+        },
+        {
+          "name": "google-analytics",
+          "summary": "GA4 that counts leads, calls, bookings and sales once, with consent mode v2, clean UTMs and a one-minute weekly report",
+          "audience": "business"
+        },
+        {
+          "name": "google-ads",
+          "summary": "Search campaigns for local services that pay only for searches that can become customers: structure, keywords, negatives, assets, bidding, a weekly check",
+          "audience": "business"
+        },
+        {
+          "name": "meta-ads",
+          "summary": "Facebook and Instagram ads from real jobs, with Pixel and Conversions API behind consent, honest creative and the right special ad category",
+          "audience": "business"
+        }
+      ]
+    },
+    {
+      "id": "leads",
+      "name": "Leads & bookings",
+      "summary": "Turn visits into enquiries, bookings and payments, and reply in minutes.",
+      "start": "launch-lead-capture",
+      "startNote": "It defines the lead record. The follow-up and booking skills write to that record, so no lead is lost between a form, a reply and a payment.",
+      "skills": [
+        {
+          "name": "launch-lead-capture",
+          "summary": "Short forms that convert, spam protection without friction, and storage-first delivery so no lead is lost",
+          "audience": "business"
+        },
+        {
+          "name": "launch-landing-page",
+          "summary": "One page, one offer, one action: structure, copy and design that turn visitors into calls and leads",
+          "audience": "business"
+        },
+        {
+          "name": "launch-speed-to-lead",
+          "summary": "A reply within minutes and a follow-up sequence that stops when the lead replies, books or opts out",
+          "audience": "business"
+        },
+        {
+          "name": "launch-booking-payments",
+          "summary": "Online booking (Cal.com) and payments (Stripe) with verified webhooks that keep leads in sync",
+          "audience": "business"
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "name": "Content",
+      "summary": "Content that sounds like the owner, proves what it says and brings leads.",
+      "start": "content-voice-and-proof",
+      "installWith": [
+        "launch-local-seo"
+      ],
+      "startNote": "The other content skills load the content kit that it builds. A person approves everything before it goes live. The skills reuse the business identity from `launch-local-seo`, so the command below installs that skill as well.",
+      "skills": [
+        {
+          "name": "content-voice-and-proof",
+          "summary": "Content that sounds like the owner: voice, readers, places served, a proof bank of real jobs, numbers, photos and approved quotes, and a real byline",
+          "audience": "business"
+        },
+        {
+          "name": "content-topic-plan",
+          "summary": "Know what to write next: real customer questions ranked by lead value, tied to service pages, in a calendar the owner can keep",
+          "audience": "business"
+        },
+        {
+          "name": "content-blog-post",
+          "summary": "A post that answers one customer question better than anyone nearby, with an answer AI search can quote, ready for Launch or Markdown",
+          "audience": "business"
+        },
+        {
+          "name": "content-publish-check",
+          "summary": "Nothing goes live that the owner cannot stand behind: a source for every claim, search checks, consent, and an approval card",
+          "audience": "business"
+        },
+        {
+          "name": "content-repurpose",
+          "summary": "One post becomes two to three weeks of channel posts: Google Business Profile, social, video, FAQ and email, with UTM tags",
+          "audience": "business"
+        },
+        {
+          "name": "content-case-study",
+          "summary": "Finished jobs become proof that wins the next one: consent, a five-question interview, and the FTC testimonial rules",
+          "audience": "business"
+        },
+        {
+          "name": "content-refresh",
+          "summary": "Know which posts bring leads and fix the ones that slip, with a one-minute monthly report for the owner",
+          "audience": "business"
+        },
+        {
+          "name": "asd-ste100-writing",
+          "summary": "Plain-English copy that every reader understands the first time: ASD-STE100 rules, benefit-first framing and a copy checker",
+          "audience": "business"
+        }
+      ]
+    },
+    {
+      "id": "ui",
+      "name": "Product UI",
+      "summary": "Calm, clear screens that everyone can use: less clutter, nothing jumps, and every dialog, row and scroll does what people expect.",
+      "start": "ui-rules",
+      "startNote": "`ui-dialogs` and `ui-sweep` build on it. Its rule 9 holds the scrolling guidance that was the `overscroll-behavior` skill. If you installed `overscroll-behavior`, install `ui-rules` in its place.",
+      "skills": [
+        {
+          "name": "ui-rules",
+          "summary": "Nine rules for calm, clear product UI: less text, fewer badges, no layout shift, full-row links, and scrolling that stays put (no desktop bounce, pull-to-refresh kept)",
+          "audience": "developer"
+        },
+        {
+          "name": "ui-dialogs",
+          "summary": "Dialogs that never stack, and delete confirmations that name what goes, survive a failure and respect \"Don't ask again\"",
+          "audience": "developer"
+        },
+        {
+          "name": "ui-sweep",
+          "summary": "Apply the UI rules to a whole app: searches that find each problem, what to fix, ask about or leave, and an honest report",
+          "audience": "developer"
+        },
+        {
+          "name": "accessibility-audit",
+          "summary": "A WCAG 2.2 AA audit and the fixes: semantic HTML, keyboard and focus, contrast, forms, screen readers and tests",
+          "audience": "developer"
+        }
+      ]
+    },
+    {
+      "id": "upkeep",
+      "name": "Launch & upkeep",
+      "summary": "Go live without silent bugs, then keep the site fast, secure and watched.",
+      "start": "launch-site-checklist",
+      "startNote": "It is the go-live check. It hands the owner a short list of actions and points to the other skills for each fix.",
+      "skills": [
+        {
+          "name": "launch-site-checklist",
+          "summary": "A go-live check that catches the silent launch bugs: redirects, `noindex`, forms that deliver, analytics, ownership",
+          "audience": "developer"
+        },
+        {
+          "name": "launch-site-health-report",
+          "summary": "A weekly plain-English report and instant alerts when the site, form or certificate breaks",
+          "audience": "business"
+        },
+        {
+          "name": "website-speed-optimization",
+          "summary": "Faster pages, measured before and after: Core Web Vitals, bundle size, images, fonts, scripts and caching",
+          "audience": "developer"
+        },
+        {
+          "name": "security-hardening",
+          "summary": "Find and close security gaps: headers and CSP, sign-in and permissions, Server Actions and routes, input checks, secrets",
+          "audience": "developer"
+        },
+        {
+          "name": "launch-agent-guardrails",
+          "summary": "Rules for any customer-facing agent: approval, grounding, injection safety, limits, kill switch, evals",
+          "audience": "business"
+        },
+        {
+          "name": "dependabot-batch",
+          "summary": "Many open Dependabot PRs become one branch and one PR: manifest edits, one lockfile regeneration, gates, held-back bumps",
+          "audience": "developer"
+        }
+      ]
+    }
+  ]
+}
