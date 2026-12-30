@@ -59,7 +59,7 @@ The spec has nine sections of writing rules plus the dictionary. Below is each s
 
 - One instruction per step. A step with two verbs is two steps.
 - Start each step with the imperative verb. "Click Save" not "You should now click Save."
-- Give the condition before the action. "If the sync fails, open the log." Not the reverse — the reader must know whether to keep reading before they act.
+- Give the condition before the action. "If the sync fails, open the log." Not the reverse. The reader must know whether to keep reading before they act.
 - Give a reason when the step is not obvious, in a separate sentence.
 - Use the same step structure across the whole document.
 
@@ -82,10 +82,11 @@ Product equivalents are error messages, destructive-action confirmations, and bi
 
 ## 8. Punctuation
 
-- Use standard punctuation only. No em-dash chains, no ellipses for tone, no exclamation marks.
+- Use standard punctuation only. No ellipses for tone, no exclamation marks.
+- No em dashes (U+2014) and no en dashes (U+2013), anywhere. Use a period first. Use a colon for a label or a definition, and a comma or parentheses for a short aside. Write a range with "to": "10 to 20 minutes". Do not put a spaced hyphen or a double hyphen in their place.
 - Hyphenate compound modifiers where the spec allows: "two-way sync", "read-only key".
 - Avoid the slash. "and/or" is banned; pick one, or write both.
-- Avoid the colon inside a sentence when a period would do.
+- Avoid the colon inside a sentence when a period would do. A colon after a label, before a definition, or before a list is correct.
 - Serial comma always.
 
 ## 9. Writing practices
@@ -101,7 +102,7 @@ Product equivalents are error messages, destructive-action confirmations, and bi
 
 ## Fast self-check
 
-Read the draft once against these six questions. Most violations fall out.
+Read the draft once against these seven questions. Most violations fall out.
 
 1. Does any sentence pass the word cap?
 2. Does any word appear in two senses, or any concept under two words?
@@ -109,3 +110,4 @@ Read the draft once against these six questions. Most violations fall out.
 4. Is there a stack of four or more nouns?
 5. Could a competitor paste any sentence onto their page unchanged?
 6. Does the first sentence of each block land on a human benefit?
+7. Is there an em dash or an en dash anywhere?

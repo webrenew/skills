@@ -2,21 +2,21 @@
 
 STE makes copy unambiguous. It does not make copy matter. This is the other half.
 
-The reader does not want the capability. They want their life back. Every piece of copy climbs from what the product does to what the reader gets, and it must reach the top before the reader loses interest — which is roughly one sentence.
+The reader does not want the capability. They want their life back. Every piece of copy climbs from what the product does to what the reader gets, and it must reach the top before the reader loses interest, which is roughly one sentence.
 
 ## The four primitives
 
 Everything a product gives a person reduces to one of four. Name which one before writing the line.
 
-**Freedom** — the reader stops depending on someone. No agency, no vendor, no gatekeeper, no waiting for a person to reply. Signals: you do it yourself, you own it, you leave whenever you want, no contract, no phone call.
+**Freedom**: the reader stops depending on someone. No agency, no vendor, no gatekeeper, no waiting for a person to reply. Signals: you do it yourself, you own it, you leave whenever you want, no contract, no phone call.
 
-**Peace of mind** — a bad outcome the reader was carrying is now impossible or handled. Signals: nothing breaks silently, nothing double-books, nothing is lost, you find out before the customer does, you can stop checking.
+**Peace of mind**: a bad outcome the reader was carrying is now impossible or handled. Signals: nothing breaks silently, nothing double-books, nothing is lost, you find out before the customer does, you can stop checking.
 
-**Time back** — hours returned, in a unit the reader recognizes. Signals: minutes instead of days, one place instead of six tabs, done while you sleep, never again.
+**Time back**: hours returned, in a unit the reader recognizes. Signals: minutes instead of days, one place instead of six tabs, done while you sleep, never again.
 
-**Power** — the reader can now do something that was out of reach, or beat someone who used to beat them. Signals: compete with the big operator, see what they see, change it yourself, at any scale.
+**Power**: the reader can now do something that was out of reach, or beat someone who used to beat them. Signals: compete with the big operator, see what they see, change it yourself, at any scale.
 
-Two secondary primitives are allowed when they are literally true and specific: **money kept** (a number, not "savings") and **standing** (the reader looks competent to their own customers). Do not reach for these first — they are usually a restatement of one of the four.
+Two secondary primitives are allowed when they are literally true and specific: **money kept** (a number, not "savings") and **standing** (the reader looks competent to their own customers). Do not reach for these first. They are usually a restatement of one of the four.
 
 ## The "so what" chain
 
@@ -75,7 +75,7 @@ Never invert this. A capability first and a benefit bolted to the end ("...so yo
 ## Checks before shipping
 
 - Does the first sentence of every block name a primitive, or the concrete thing it removes?
-- Is every claim checkable — a number, a named outcome, a thing that stops happening?
+- Is every claim checkable: a number, a named outcome, a thing that stops happening?
 - Could a competitor paste any line onto their site unchanged? If yes, it says nothing.
 - Are there more "you"s than "we"s?
 - Did any bullet fail the three-hop chain and survive anyway? Cut it.

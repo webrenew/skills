@@ -11,8 +11,8 @@ description: >
 
 Two disciplines applied together:
 
-1. **ASD-STE100 Simplified Technical English** — a controlled language spec (53 writing rules + an approved dictionary) built so that a reader with weak English still gets exactly one meaning from a sentence. It kills ambiguity.
-2. **Benefit-first framing** — the reader does not want the capability. They want what the capability gives them back: freedom, peace of mind, time, power. Technical capability is evidence, never the headline.
+1. **ASD-STE100 Simplified Technical English**: a controlled language spec (53 writing rules + an approved dictionary) built so that a reader with weak English still gets exactly one meaning from a sentence. It kills ambiguity.
+2. **Benefit-first framing**: the reader does not want the capability. They want what the capability gives them back: freedom, peace of mind, time, power. Technical capability is evidence, never the headline.
 
 STE alone produces copy that is correct and dead. Benefit framing alone produces copy that is warm and vague. Do both.
 
@@ -26,7 +26,7 @@ The rules tighten or loosen depending on what the text is. Pick one:
 | **Descriptive** | Docs, explainers, tooltips, release notes, changelogs | 25 words | Active. Third person or "you". |
 | **Marketing** | Headlines, hero, feature blurbs, emails, landing pages | 25 words (headlines: 12) | Active, second person ("you") |
 
-Procedural and descriptive copy gets **strict STE**. Marketing copy gets **STE-informed** — every mechanical rule still applies, but a short approved list of benefit nouns (see `references/benefit-ladder.md`) is allowed even though they are not in the STE dictionary. This is a deliberate, bounded deviation. Do not widen it.
+Procedural and descriptive copy gets **strict STE**. Marketing copy gets **STE-informed**: every mechanical rule still applies, but a short approved list of benefit nouns (see `references/benefit-ladder.md`) is allowed even though they are not in the STE dictionary. This is a deliberate, bounded deviation. Do not widen it.
 
 ## Step 2: Run the checker
 
@@ -36,7 +36,7 @@ python scripts/check_copy.py <file> --mode marketing
 
 Modes: `procedural`, `descriptive`, `marketing`. Add `--json` for machine output.
 
-It flags sentence length, paragraph length, passive voice, `-ing` forms, noun clusters, unapproved words with substitutions, and marketing filler. It is a fast mechanical pass, not a judge — it catches maybe 70% of violations. Read the copy yourself for the rest.
+It flags sentence length, paragraph length, passive voice, `-ing` forms, noun clusters, unapproved words with substitutions, em dashes and en dashes, and marketing filler. It is a fast mechanical pass, not a judge. It catches maybe 70% of violations. Read the copy yourself for the rest.
 
 If no file exists yet, write the draft first, then check it. Never ship copy that has not been through the checker.
 
@@ -44,7 +44,9 @@ If no file exists yet, write the draft first, then check it. Never ship copy tha
 
 Work through the checker output. The rules that matter most, in order of how often they are broken:
 
-**One word, one meaning.** Each word carries a single approved sense across the whole document. If "monitor" is a noun somewhere, it is never a verb elsewhere. Pick one term per concept and never vary it for style — "sync", "synchronize", and "update" are three words, so they must be three different things.
+**One word, one meaning.** Each word carries a single approved sense across the whole document. If "monitor" is a noun somewhere, it is never a verb elsewhere. Pick one term per concept and never vary it for style. "Sync", "synchronize", and "update" are three words, so they must be three different things.
+
+**No em dashes or en dashes.** Never write an em dash (U+2014) or an en dash (U+2013). This applies in every mode and in every place: body copy, headlines, lists, ranges, inline code, code blocks, and your own audit and notes. Use a period first. Use a colon for a label or a definition, and a comma or parentheses for a short aside. Write a range with "to": "10 to 20 minutes". Do not put a spaced hyphen or a double hyphen in their place. A hyphen inside a compound word ("two-way sync") stays.
 
 **One idea per sentence.** Split on every "and" that joins two thoughts. Split on every semicolon.
 
@@ -68,7 +70,7 @@ Now the part the checker cannot do. For every headline, section lead, and featur
 
 > Feature → what it does → what that removes or gives → which primitive
 
-Stop when you hit one of the four primitives: **Freedom**, **Peace of mind**, **Time back**, **Power**. Three hops maximum. If you cannot reach a primitive in three hops, the feature does not belong in the copy — it belongs in the docs.
+Stop when you hit one of the four primitives: **Freedom**, **Peace of mind**, **Time back**, **Power**. Three hops maximum. If you cannot reach a primitive in three hops, the feature does not belong in the copy. It belongs in the docs.
 
 **Example 1**
 - Before: "Automated two-way ARI sync across 40+ channel partners with sub-minute propagation."
@@ -93,7 +95,7 @@ Deliver in this exact order:
 [table: line/snippet | rule broken | fix]
 
 ## Rewritten copy
-[the complete text, top to bottom, ready to paste — never a diff, never a fragment,
+[the complete text, top to bottom, ready to paste: never a diff, never a fragment,
 never "...rest unchanged". If it is a file, output the whole file.]
 
 ## Notes
@@ -105,10 +107,10 @@ Complete output is not optional. Partial snippets and diffs get mis-assembled an
 
 ## Reference files
 
-- `references/word-swaps.md` — substitution table, banned marketing vocabulary, hedge words
-- `references/ste-rules.md` — the nine rule sections condensed and applied to product copy
-- `references/benefit-ladder.md` — the four primitives, the "so what" chain, worked examples, anti-patterns
+- `references/word-swaps.md`: substitution table, banned marketing vocabulary, hedge words
+- `references/ste-rules.md`: the nine rule sections condensed and applied to product copy
+- `references/benefit-ladder.md`: the four primitives, the "so what" chain, worked examples, anti-patterns
 
 ## When STE fights the brand
 
-It will. STE was built for aircraft maintenance manuals, where a misread sentence kills someone. Marketing copy has a different job. When a rule strips something the copy genuinely needs — rhythm in a headline, one evocative verb that carries the whole page — keep the rule for the body and break it deliberately in that one place. Then say so in the Notes section. Silent deviations turn into drift, and drift is how a codebase of copy ends up with four words for the same thing.
+It will. STE was built for aircraft maintenance manuals, where a misread sentence kills someone. Marketing copy has a different job. When a rule strips something the copy genuinely needs (rhythm in a headline, one evocative verb that carries the whole page), keep the rule for the body and break it deliberately in that one place. Then say so in the Notes section. One rule has no exception: no em dashes and no en dashes, in the headline or anywhere else. Silent deviations turn into drift, and drift is how a codebase of copy ends up with four words for the same thing.
