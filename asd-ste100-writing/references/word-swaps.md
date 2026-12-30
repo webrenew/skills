@@ -38,7 +38,7 @@ The ASD-STE100 Dictionary holds roughly 900 approved words, each with one approv
 | request | ask |
 | transmit, forward | send |
 | examine, inspect | check, examine (both approved; pick one and keep it) |
-| leverage, harness, unlock, empower | rewrite the sentence — none of these are actions |
+| leverage, harness, unlock, empower | rewrite the sentence: none of these are actions |
 | accommodate | hold, fit |
 | implement | do, install, add |
 | eliminate | remove |
